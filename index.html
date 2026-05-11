@@ -147,18 +147,18 @@
       }
 
       updatePlayer() {
-        // Movement
+        // Movement - WASD controls cardinal directions
         if (keys['w'] || keys['arrowup']) {
-          this.moveForward();
+          this.moveUp();
         }
         if (keys['s'] || keys['arrowdown']) {
-          this.moveBackward();
+          this.moveDown();
         }
         if (keys['a'] || keys['arrowleft']) {
-          this.angle -= PLAYER_ROTATION_SPEED;
+          this.moveLeft();
         }
         if (keys['d'] || keys['arrowright']) {
-          this.angle += PLAYER_ROTATION_SPEED;
+          this.moveRight();
         }
 
         // Firing
@@ -204,29 +204,43 @@
         }
       }
 
-      moveForward() {
-        const newX = this.x + Math.cos(this.angle) * PLAYER_SPEED;
-        const newY = this.y + Math.sin(this.angle) * PLAYER_SPEED;
-        const oldX = this.x, oldY = this.y;
-        this.x = newX;
-        this.y = newY;
-
+      moveUp() {
+        const oldY = this.y;
+        this.y -= PLAYER_SPEED;
         if (this.checkWallCollision() || this.checkBounds()) {
-          this.x = oldX;
           this.y = oldY;
+        } else {
+          this.angle = -Math.PI / 2; // Face up
         }
       }
 
-      moveBackward() {
-        const newX = this.x - Math.cos(this.angle) * PLAYER_SPEED * 0.6;
-        const newY = this.y - Math.sin(this.angle) * PLAYER_SPEED * 0.6;
-        const oldX = this.x, oldY = this.y;
-        this.x = newX;
-        this.y = newY;
+      moveDown() {
+        const oldY = this.y;
+        this.y += PLAYER_SPEED;
+        if (this.checkWallCollision() || this.checkBounds()) {
+          this.y = oldY;
+        } else {
+          this.angle = Math.PI / 2; // Face down
+        }
+      }
 
+      moveLeft() {
+        const oldX = this.x;
+        this.x -= PLAYER_SPEED;
         if (this.checkWallCollision() || this.checkBounds()) {
           this.x = oldX;
-          this.y = oldY;
+        } else {
+          this.angle = Math.PI; // Face left
+        }
+      }
+
+      moveRight() {
+        const oldX = this.x;
+        this.x += PLAYER_SPEED;
+        if (this.checkWallCollision() || this.checkBounds()) {
+          this.x = oldX;
+        } else {
+          this.angle = 0; // Face right
         }
       }
 
