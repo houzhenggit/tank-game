@@ -307,9 +307,9 @@
         ctx.arc(0, 0, 10, 0, Math.PI * 2);
         ctx.fill();
 
-        // Barrel
+        // Barrel - points up (negative y) at angle=0
         ctx.fillStyle = this.accentColor;
-        ctx.fillRect(0, -3, 22, 6);
+        ctx.fillRect(-3, -22, 6, 22);
 
         ctx.restore();
       }
